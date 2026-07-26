@@ -1,0 +1,121 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/press-start-2p";
+
+:root {
+  --void: #12151c;
+  --panel: #1a2029;
+  --panel-rgb: 26, 32, 41;
+  --panel-raised: #222a37;
+  --line: #2e3644;
+  --signal: #7ed957;
+  --signal-rgb: 126, 217, 87;
+  --signal-dim: #4f8a39;
+  --signal-text: #0d1a08;
+  --paper: #eaeee7;
+  --paper-rgb: 234, 238, 231;
+  --dim: #7c8798;
+  --danger: #ff6b6b;
+  --placeholder: #4a5464;
+  --checker: repeating-conic-gradient(#20262f 0% 25%, #262e39 0% 50%) 50% / 20px 20px;
+  --radius: 4px;
+  --bg-glow: radial-gradient(circle at 15% 20%, rgba(var(--signal-rgb), 0.05), transparent 40%);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scrollbar-gutter: stable;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--void);
+  color: var(--paper);
+  font-family: "Space Grotesk Variable", sans-serif;
+  min-height: 100vh;
+  background-attachment: fixed;
+  background-image: var(--bg-glow);
+}
+::selection {
+  background: var(--signal);
+  color: var(--void);
+}
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+a {
+  color: var(--signal);
+}
+.pixel {
+  font-family: "Press Start 2P", monospace;
+  letter-spacing: 0.5px;
+}
+.btn {
+  font-family: "Space Grotesk Variable", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--panel-raised);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--line);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--line);
+}
+.btn.primary {
+  background: var(--signal);
+  color: var(--signal-text);
+  border-color: var(--signal-dim);
+  box-shadow: 3px 3px 0 var(--signal-dim);
+}
+.btn.primary:hover {
+  box-shadow: 4px 4px 0 var(--signal-dim);
+}
+.btn.primary:active {
+  box-shadow: 0 0 0 var(--signal-dim);
+}
+.btn.ghost {
+  background: transparent;
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  transform: none;
+  background: var(--panel-raised);
+  box-shadow: none;
+}
+.btn.small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

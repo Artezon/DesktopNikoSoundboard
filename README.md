@@ -9,10 +9,12 @@
 - [ ] Proto
 - [ ] ???
 
-Too lazy to add more >_<<br>Also accepting character PRs, hehe :3
+You can add your own characters using [the online editor](https://artezon.github.io/DesktopNikoSoundboard/editor/), hehe :3
 
+---
 **Credit for all visual and audio assets goes to the developers and publishers of *OneShot* (Future Cat LLC).**
 
+---
 <br>
 <p>
   <img width="30%" alt="Character select menu" src="https://github.com/user-attachments/assets/3b1a3fc6-f438-4a2a-95a8-4e2a05d25610" />&nbsp;

@@ -77,7 +77,8 @@
             <button class="play" title="Preview" @click="previewSound(sound)">&#9658;</button>
             <span class="name" v-text="sound.name"></span>
             <span class="weight-wrap">
-              weight <input type="number" min="0" step="0.05" v-model.number="sound.weight" />
+              weight
+              <input type="number" min="0" step="0.05" v-model.number="sound.weight" />
             </span>
             <button class="remove" title="Remove" @click="removeSound(i)">&times;</button>
           </div>
@@ -90,7 +91,7 @@
         <input type="checkbox" v-model="state.pitchEnabled" />
         Randomize pitch each time a sound plays
       </label>
-      <div class="pitch-range">
+      <div class="pitch-range" :class="{ disabled: !state.pitchEnabled }">
         <label class="field">
           <span class="label-text">Min</span>
           <input
@@ -323,6 +324,10 @@ input[type="checkbox"]:not(:checked) {
 .pitch-range .field {
   flex: 1;
   margin-bottom: 0;
+}
+.pitch-range.disabled {
+  opacity: 0.4;
+  pointer-events: none;
 }
 .export-bar {
   display: flex;

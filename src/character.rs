@@ -42,12 +42,14 @@ impl<'a> CharDataSource<'a> {
 
         let mut config: CharacterConfig = serde_json::from_str(&json_str).ok()?;
         if let Some(pitch) = &config.pitch {
-            if pitch.iter().any(|&p| p <= 0.0) {
+            if pitch.iter().any(|&p| p < 0.01 || p > 5.0) {
                 return None;
             }
         }
         if let Some(weights) = &config.sound_random_weights {
-            if weights.len() != config.sounds.len() || weights.iter().any(|&w| w < 0.0) {
+            if weights.is_empty() {
+                config.sound_random_weights = None;
+            } else if weights.len() != config.sounds.len() || weights.iter().any(|&w| w < 0.0) {
                 return None;
             }
         }

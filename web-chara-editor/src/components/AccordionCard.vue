@@ -19,25 +19,23 @@
         />
       </svg>
     </button>
-    <transition
+    <Transition
       name="accordion"
       @enter="onEnter"
-      @after-enter="onAfterEnter"
-      @enter-cancelled="onAfterEnter"
       @leave="onLeave"
-      @after-leave="onAfterLeave"
-      @leave-cancelled="onAfterLeave"
+      @after-enter="resetStyles"
+      @after-leave="resetStyles"
     >
       <div class="card-body-wrap" :id="uid" v-if="open">
-        <div class="card-body">
-          <slot />
-        </div>
+        <div class="card-body"><slot /></div>
       </div>
-    </transition>
+    </Transition>
   </section>
 </template>
 
 <script setup lang="ts">
+import { useId } from "vue";
+
 const props = defineProps<{
   title: string;
   open: boolean;
@@ -47,7 +45,7 @@ const emit = defineEmits<{
   (e: "update:open", value: boolean): void;
 }>();
 
-const uid = `accordion-${Math.random().toString(36).slice(2, 9)}`;
+const uid = useId();
 
 function toggle() {
   emit("update:open", !props.open);
@@ -55,42 +53,29 @@ function toggle() {
 
 function onEnter(el: Element) {
   const e = el as HTMLElement;
-  e.style.overflow = "hidden";
   e.style.height = "0px";
   e.style.opacity = "0";
+  void e.offsetHeight;
   requestAnimationFrame(() => {
-    e.style.transition = "height 0.22s ease, opacity 0.18s ease";
-    e.style.height = e.scrollHeight + "px";
+    e.style.height = `${e.scrollHeight}px`;
     e.style.opacity = "1";
   });
 }
 
-function onAfterEnter(el: Element) {
-  const e = el as HTMLElement;
-  e.style.height = "";
-  e.style.opacity = "";
-  e.style.overflow = "";
-  e.style.transition = "";
-}
-
 function onLeave(el: Element) {
   const e = el as HTMLElement;
-  e.style.overflow = "hidden";
-  e.style.height = e.scrollHeight + "px";
+  e.style.height = `${e.scrollHeight}px`;
   e.style.opacity = "1";
+  void e.offsetHeight;
   requestAnimationFrame(() => {
-    e.style.transition = "height 0.22s ease, opacity 0.18s ease";
     e.style.height = "0px";
     e.style.opacity = "0";
   });
 }
 
-function onAfterLeave(el: Element) {
+function resetStyles(el: Element) {
   const e = el as HTMLElement;
   e.style.height = "";
-  e.style.opacity = "";
-  e.style.overflow = "";
-  e.style.transition = "";
 }
 </script>
 
@@ -134,6 +119,13 @@ function onAfterLeave(el: Element) {
 }
 .card-body-wrap {
   background: rgba(var(--paper-rgb), 0.03);
+  overflow: hidden;
+}
+.accordion-enter-active,
+.accordion-leave-active {
+  transition:
+    height 0.25s ease,
+    opacity 0.25s ease;
 }
 .card-body {
   display: flex;

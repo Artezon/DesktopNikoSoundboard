@@ -8,6 +8,7 @@ mod select_page;
 mod theme;
 mod title_bar;
 
+use gpui::prelude::*;
 use gpui::{
     AppContext, BorrowAppContext, Context, CursorHideMode, Entity, Global, IntoElement, Render,
     Window, WindowBackgroundAppearance, WindowBounds, WindowDecorations, WindowOptions, px, size,
@@ -99,7 +100,7 @@ fn main() {
             titlebar: Some(title_opts),
             window_decorations: Some(WindowDecorations::Client),
             window_background: WindowBackgroundAppearance::Blurred,
-            window_bounds: Some(WindowBounds::centered(size(px(272.), px(360.)), cx)),
+            window_bounds: Some(WindowBounds::centered(None, size(px(272.), px(360.)), cx)),
             window_min_size: Some(size(px(272.), px(360.))),
             ..Default::default()
         };
@@ -119,6 +120,6 @@ fn main() {
             });
             cx.new(|cx| Root::new(app.clone(), window, cx))
         })
-        .unwrap();
+        .detach_and_log_err(cx);
     });
 }

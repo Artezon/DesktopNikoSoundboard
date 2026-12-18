@@ -33,12 +33,13 @@ pub fn current(cx: &App) -> &'static ThemeColors {
 
 pub fn setup_theme(cx: &mut App) {
     let current = current(cx);
-    let theme = Theme::global_mut(cx);
-    theme.font_family = "Inter".into();
-    theme.tokens.background = current.bg.into();
-    theme.tokens.button = current.btn_bg.into();
-    theme.tokens.button_hover = current.btn_hover.into();
-    theme.tokens.button_active = current.btn_active.into();
-    theme.input = transparent_black();
-    theme.shadow = false;
+    Theme::update(cx, |theme| {
+        theme.font_family = "Inter".into();
+        theme.colors.background = current.bg;
+        theme.colors.button = current.btn_bg;
+        theme.colors.button_hover = current.btn_hover;
+        theme.colors.button_active = current.btn_active;
+        theme.colors.input = transparent_black();
+        theme.shadow = false;
+    });
 }
